@@ -58,3 +58,5 @@ dbt docs generate
 
 - Views for staging and intermediate layers, a table for the mart, to keep storage small.
 - Next: incremental models, dbt exposures, and a Looker Studio dashboard on the mart.
+
+CI runs dbt build on every pull request.
