@@ -6,3 +6,5 @@ __pycache__/
 gcp-key.json
 *.json.key
 .env
+.DS_Store
+.user.yml
