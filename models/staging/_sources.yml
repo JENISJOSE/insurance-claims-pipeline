@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: claims_raw
+    description: Raw French motor third-party liability data loaded by ingest/load_to_bigquery.py.
+    schema: claims_raw
+    loaded_at_field: _loaded_at
+    freshness:
+      warn_after: {count: 30, period: day}
+      error_after: {count: 90, period: day}
+    tables:
+      - name: raw_policies
+        description: One row per policy with exposure, claim count and rating factors.
+      - name: raw_claims
+        description: One row per claim with the claim amount.

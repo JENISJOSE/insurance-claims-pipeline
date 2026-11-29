@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_policies
+    description: Cleaned policies with typed, renamed columns. One row per policy.
+    columns:
+      - name: policy_id
+        description: Unique policy identifier.
+        data_tests: [unique, not_null]
+      - name: exposure_years
+        description: Share of a year the policy was in force.
+        data_tests: [not_null]
+      - name: claim_count
+        description: Number of claims recorded against the policy.
+        data_tests: [not_null]
+      - name: area_code
+        description: Density-based area band, A (rural) to F (urban centre).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["A", "B", "C", "D", "E", "F"]
+      - name: fuel_type
+        description: Vehicle fuel type, with source quote marks removed.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Regular", "Diesel"]
+
+  - name: stg_claims
+    description: Cleaned claim records. One row per claim, so policy_id can repeat.
+    columns:
+      - name: policy_id
+        description: >
+          Policy the claim belongs to. A small number of source claims reference
+          policies missing from the policies table, so the relationship test is a warning.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_policies')
+                field: policy_id
+              config:
+                severity: warn
+      - name: claim_amount
+        description: Claim amount in euros.
+        data_tests: [not_null]
